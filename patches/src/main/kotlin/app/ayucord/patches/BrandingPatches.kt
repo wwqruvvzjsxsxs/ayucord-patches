@@ -17,21 +17,20 @@ private const val BRAND_ICON = "ayucord_brand_icon"
 private const val BRAND_IMAGE = "ayucord_brand_image"
 private const val BRAND_FOREGROUND = "ayucord_brand_foreground"
 private const val BRAND_BACKGROUND = "ayucord_brand_background"
+private const val BUNDLED_ICON_PATH = "ayucord/worix_icon.png"
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 private val PACKAGE_NAME = Regex("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$")
 private val HEX_COLOR = Regex("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 
-/** Discord's own colors, so a recolored icon still looks like it belongs on the home screen. */
 private val ICON_COLORS = mapOf(
+    "Black" to "#23272A",
     "Blurple" to "#5865F2",
     "Green" to "#57F287",
     "Yellow" to "#FEE75C",
     "Fuchsia" to "#EB459E",
     "Red" to "#ED4245",
-    "Black" to "#23272A",
 )
 
-/** The user's image as an Android resource extension, by its first bytes (the file name can lie). */
 internal fun imageExtension(bytes: ByteArray): String? = when {
     bytes.size >= 8 && bytes[0] == 0x89.toByte() && bytes[1] == 'P'.code.toByte() &&
         bytes[2] == 'N'.code.toByte() && bytes[3] == 'G'.code.toByte() -> "png"
@@ -41,14 +40,12 @@ internal fun imageExtension(bytes: ByteArray): String? = when {
     else -> null
 }
 
-/** aapt reads a leading @ or ? as a reference and treats quotes and backslashes specially. */
 internal fun androidStringValue(text: String): String {
     val escaped = text.replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
         .replace("\n", "\\n")
     return if (escaped.startsWith("@") || escaped.startsWith("?")) "\\$escaped" else escaped
 }
 
-/** Every manifest value that names com.discord itself, renamed so both apps install side by side. */
 internal fun renamePackage(manifest: org.w3c.dom.Document, newPackage: String) {
     val root = manifest.documentElement
     root.setAttribute("package", newPackage)
@@ -58,16 +55,13 @@ internal fun renamePackage(manifest: org.w3c.dom.Document, newPackage: String) {
         val nodes = manifest.getElementsByTagName(tag)
         for (i in 0 until nodes.length) block(nodes.item(i) as Element)
     }
-    // Android refuses a second app declaring the same permission, and androidx builds this one from getPackageName().
     for (tag in listOf("permission", "uses-permission")) each(tag) {
         it.setAttribute("android:name", rename(it.getAttribute("android:name")))
     }
-    // Two apps can't share a provider authority. Discord builds its file provider's from getPackageName() too.
     each("provider") { provider ->
         val authorities = provider.getAttribute("android:authorities")
         provider.setAttribute("android:authorities", authorities.split(";").joinToString(";", transform = ::rename))
     }
-    // Activities sharing an affinity with real Discord's would open in its tasks.
     for (tag in listOf("activity", "activity-alias")) each(tag) {
         val affinity = it.getAttribute("android:taskAffinity")
         if (affinity.startsWith(prefix)) it.setAttribute("android:taskAffinity", rename(affinity))
@@ -95,26 +89,18 @@ private fun ResourcePatchContext.addBackgroundColor(color: String) {
 @Suppress("unused")
 val customBranding = resourcePatch(
     name = "Custom branding",
-    description = "Installs Ayucord as its own app next to the normal Discord app, with the name, color and icon you pick. " +
-        "It starts signed out and keeps its own settings. Notifications work in both.",
-    default = false,
+    description = "Installs Worix as its own app next to the normal Discord app, with the Worix name, package and icon by default.",
+    default = true,
 ) {
     compatibleWith(discord)
     section(PLUGINS)
-    // A root mount (#121) lays the patched APK over the installed Discord, and Android keeps reading that Discord's own
-    // manifest: a new package name can't be mounted over com.discord, and a new name or icon would never show. Morphe's
-    // own Custom branding patches are left out of mounts for the same reason.
-    // DISABLED means offered but unticked. This rule replaces Morphe's own, which turns `default` into ENABLED/DISABLED,
-    // so returning ENABLED here ticked Custom branding for everyone who added the source, despite default = false.
     availability { installer, _ ->
-        if (installer == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else PatchAvailability.DISABLED
+        if (installer == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else PatchAvailability.ENABLED
     }
 
-    // Shown in this order in Morphe. Name and package are plain text fields with no presets: with presets Morphe draws
-    // a dropdown, which hid that you can type anything.
     val appName = stringOption(
         key = "appName",
-        default = "Ayucord",
+        default = "Worix",
         title = "App name",
         description = "Type the name shown under the icon on your home screen and in your app list.",
         required = true,
@@ -122,34 +108,37 @@ val customBranding = resourcePatch(
 
     val packageName = stringOption(
         key = "packageName",
-        default = "com.discord.ayucord",
+        default = "com.worix.client",
         title = "Package name",
-        description = "Type any name made of lowercase words joined by dots, like com.discord.ayucord. A name other than " +
-            "com.discord installs Ayucord next to the normal Discord app. Type com.discord to replace Discord instead.",
+        description = "Type any name made of lowercase words joined by dots, like com.worix.client.",
         required = true,
     ) { it != null && it.trim().matches(PACKAGE_NAME) }
 
     val iconBackground = colorOption(
         key = "iconBackground",
+        default = "#23272A",
         values = ICON_COLORS,
         title = "Icon color",
-        description = "The color behind the logo, to tell the two apps apart at a glance. Leave empty for Discord's blurple.",
+        description = "The color behind the logo for transparent parts of the icon.",
     ) { it.isNullOrBlank() || it.matches(HEX_COLOR) }
 
     val appIcon = imageOption(
         key = "appIcon",
         title = "Icon picture",
-        description = "Replaces Discord's logo with your own square picture (PNG, JPG or WebP). Icon color still shows " +
-            "through any transparent parts. Leave empty to keep Discord's logo.",
+        description = "Optional custom square picture (PNG, JPG or WebP). Leave empty to use the built-in Worix icon.",
         recommendedSize = ImageSize(512, 512),
     ) { it.isNullOrBlank() || File(it).isFile }
 
     finalize {
         val newPackage = packageName.value?.trim().orEmpty()
         if (!newPackage.matches(PACKAGE_NAME))
-            throw PatchException("\"$newPackage\" isn't a valid package name. Use lowercase letters, digits and dots, like com.discord.ayucord")
+            throw PatchException("\"$newPackage\" isn't a valid package name. Use lowercase letters, digits and dots, like com.worix.client")
         val name = appName.value?.trim().orEmpty().ifEmpty { "Discord" }
-        val image = appIcon.file
+        val customImageBytes = appIcon.file?.readBytes()
+        val bundledIconBytes = object {}.javaClass.classLoader
+            ?.getResourceAsStream(BUNDLED_ICON_PATH)
+            ?.use { it.readBytes() }
+        val iconBytes = customImageBytes ?: bundledIconBytes
         val color = iconBackground.value?.trim()?.takeIf { it.isNotEmpty() }
             ?.let { if (it.length == 7) "#FF${it.substring(1)}" else it }?.uppercase()
 
@@ -161,19 +150,16 @@ val customBranding = resourcePatch(
             label.textContent = androidStringValue(name)
         }
 
-        val iconChanged = image != null || color != null
+        val iconChanged = iconBytes != null || color != null
         if (iconChanged) {
-            addBackgroundColor(color ?: "#FF5865F2")
-            val foreground = if (image != null) {
-                val bytes = image.readBytes()
-                val extension = imageExtension(bytes) ?: throw PatchException("The App icon must be a PNG, JPG or WebP image")
-                get("res/drawable-nodpi/$BRAND_IMAGE.$extension", false).apply { parentFile.mkdirs(); writeBytes(bytes) }
-                // The launcher shows the middle 72 of an adaptive icon's 108dp, so a 1/6 inset fills exactly what's visible.
+            addBackgroundColor(color ?: "#FF23272A")
+            val foreground = if (iconBytes != null) {
+                val extension = imageExtension(iconBytes) ?: throw PatchException("The App icon must be a PNG, JPG or WebP image")
+                get("res/drawable-nodpi/$BRAND_IMAGE.$extension", false).apply { parentFile.mkdirs(); writeBytes(iconBytes) }
                 writeResource("res/drawable-anydpi-v26/$BRAND_FOREGROUND.xml", """
                     <?xml version="1.0" encoding="utf-8"?>
                     <inset xmlns:android="$ANDROID_NS" android:drawable="@drawable/$BRAND_IMAGE" android:inset="16.667%" />
                 """.trimIndent() + "\n")
-                // Phones before Android 8 have no adaptive icons and show the image as it is.
                 writeResource("res/mipmap-anydpi/$BRAND_ICON.xml", """
                     <?xml version="1.0" encoding="utf-8"?>
                     <bitmap xmlns:android="$ANDROID_NS" android:src="@drawable/$BRAND_IMAGE" android:gravity="fill" />
@@ -186,8 +172,7 @@ val customBranding = resourcePatch(
                 """.trimIndent() + "\n")
                 "@mipmap/ic_logo_foreground"
             }
-            // A themed (monochrome) icon only keeps a picture's outline, so a custom image goes without one.
-            val monochrome = if (image == null) "\n    <monochrome android:drawable=\"@mipmap/ic_logo_foreground\" />" else ""
+            val monochrome = if (iconBytes == null) "\n    <monochrome android:drawable=\"@mipmap/ic_logo_foreground\" />" else ""
             writeResource("res/mipmap-anydpi-v26/$BRAND_ICON.xml", """
                 <?xml version="1.0" encoding="utf-8"?>
                 <adaptive-icon xmlns:android="$ANDROID_NS">
