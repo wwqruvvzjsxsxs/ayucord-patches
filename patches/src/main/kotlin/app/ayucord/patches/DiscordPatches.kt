@@ -284,8 +284,8 @@ internal val diagnostics = bytecodePatch {
 
 @Suppress("unused")
 val ayucordSettings = bytecodePatch(
-    name = "Ayucord settings",
-    description = "Adds Ayucord to Discord's settings, where you turn each feature on or off, in your language. Needed by every feature."
+    name = "Worix settings",
+    description = "Adds Worix to Discord's settings, where you turn each feature on or off, in your language. Needed by every feature."
 ) {
     compatibleWith(discord)
     section(PLUGINS)
@@ -875,8 +875,8 @@ val validUser = bundledPlugin("validUser", "Fix unknown mentions",
     "@unknown-user mentions are looked up and show the person's name. Based on ValidUser by fshin, o.oer and kmmiio99o.")
 
 @Suppress("unused")
-val youBarSettings = bundledPlugin("youBarSettings", "Ayucord button on profile bar",
-    "A shortcut to Ayucord settings, next to the notifications bell.")
+val youBarSettings = bundledPlugin("youBarSettings", "Worix button on profile bar",
+    "A shortcut to Worix settings, next to the notifications bell.")
 
 @Suppress("unused")
 val bringBackTenorGifs = bundledPlugin("tenorGifs", "Bring back Tenor GIFs",
@@ -1367,3 +1367,27 @@ val customRichPresence = bundledPlugin("customRPC", "Rich Presence", "Publish a 
 @Suppress("unused")
 val fakeMessageConstructor = bundledPlugin("fakeMessage", "Fake message constructor",
     "Inject local fake messages from any user with custom text and typing delay. Visible only on this phone.")
+
+
+@Suppress("unused")
+val worixScreenshotBypass = bytecodePatch(
+    name = "Worix screenshot bypass",
+    description = "Removes FLAG_SECURE restrictions so you can take screenshots and record screen anywhere."
+) {
+    compatibleWith(discord)
+    section(PRIVACY)
+    dependsOn(ayucordSettings)
+    execute {
+        val setFlags = Fingerprint(
+            definingClass = "Landroid/view/Window;",
+            name = "setFlags",
+            returnType = "V",
+            parameters = listOf("I", "I")
+        ).method
+        setFlags.addInstructions(0, """
+            const/16 v0, -0x2001
+            and-int/2addr p1, v0
+            and-int/2addr p2, v0
+        """)
+    }
+}
