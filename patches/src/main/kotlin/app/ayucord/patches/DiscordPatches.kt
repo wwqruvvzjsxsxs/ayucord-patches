@@ -1372,22 +1372,43 @@ val fakeMessageConstructor = bundledPlugin("fakeMessage", "Fake message construc
 @Suppress("unused")
 val worixScreenshotBypass = bytecodePatch(
     name = "Worix screenshot bypass",
-    description = "Removes FLAG_SECURE restrictions so you can take screenshots and record screen anywhere."
+    description = "Removes FLAG_SECURE restrictions across Discord activities and dialogs."
 ) {
     compatibleWith(discord)
     section(PRIVACY)
     dependsOn(ayucordSettings)
     execute {
-        val setFlags = Fingerprint(
-            definingClass = "Landroid/view/Window;",
-            name = "setFlags",
-            returnType = "V",
-            parameters = listOf("I", "I")
-        ).method
-        setFlags.addInstructions(0, """
-            const/16 v0, -0x2001
-            and-int/2addr p1, v0
-            and-int/2addr p2, v0
-        """)
+        val clearFlagMethods = setOf("setFlags", "addFlags")
+        for (classDef in classes) {
+            if (!classDef.type.startsWith("Lcom/discord/")) continue
+            var hasFlagCall = false
+            for (method in classDef.methods) {
+                val instructions = method.implementation?.instructions ?: continue
+                for (inst in instructions) {
+                    val ref = (inst as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference
+                        as? com.android.tools.smali.dexlib2.iface.reference.MethodReference ?: continue
+                    if (ref.definingClass == "Landroid/view/Window;" && ref.name in clearFlagMethods) {
+                        hasFlagCall = true
+                        break
+                    }
+                }
+                if (hasFlagCall) break
+            }
+            if (!hasFlagCall) continue
+            val mutableClass = proxy(classDef).mutableClass
+            for (mutableMethod in mutableClass.methods) {
+                val code = mutableMethod.implementation?.instructions?.toList() ?: continue
+                for (i in code.indices.reversed()) {
+                    val ref = (code[i] as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference
+                        as? com.android.tools.smali.dexlib2.iface.reference.MethodReference ?: continue
+                    if (ref.definingClass != "Landroid/view/Window;" || ref.name !in clearFlagMethods) continue
+                    val five = code[i] as? com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction ?: continue
+                    val flagReg = five.registerD
+                    if (flagReg <= 15) {
+                        mutableMethod.addInstructions(i, "and-int/lit16 v$flagReg, v$flagReg, -0x2001")
+                    }
+                }
+            }
+        }
     }
 }
