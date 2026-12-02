@@ -2068,6 +2068,10 @@
     "{text} text, {voice} voice": "{text} tekstnih, {voice} glasovnih",
     "{time} ago": "prije {time}",
     "┃, ・, ✦, 「」 and the bars around category names.": "┃, ・, ✦, 「」 i crte oko naziva kategorija.",
-    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 i zastave, gdje god bili u nazivu."
+    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 i zastave, gdje god bili u nazivu.",
+    "ID канала (пусто = текущий открытый чат)": "ID канала (пусто = текущий открытый чат)",
+    "ID пользователя": "ID пользователя",
+    "Текст (эмодзи Discord и обычные эмодзи)": "Текст (эмодзи Discord и обычные эмодзи)",
+    "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord.": "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord."
   }
 }

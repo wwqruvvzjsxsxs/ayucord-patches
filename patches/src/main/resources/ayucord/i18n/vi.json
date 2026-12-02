@@ -1830,6 +1830,10 @@
     "{text} text, {voice} voice": "{text} văn bản, {voice} thoại",
     "{time} ago": "{time} trước",
     "┃, ・, ✦, 「」 and the bars around category names.": "┃, ・, ✦, 「」 và các vạch quanh tên danh mục.",
-    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 và cờ, dù nằm ở đâu trong tên."
+    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 và cờ, dù nằm ở đâu trong tên.",
+    "ID канала (пусто = текущий открытый чат)": "ID канала (пусто = текущий открытый чат)",
+    "ID пользователя": "ID пользователя",
+    "Текст (эмодзи Discord и обычные эмодзи)": "Текст (эмодзи Discord и обычные эмодзи)",
+    "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord.": "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord."
   }
 }

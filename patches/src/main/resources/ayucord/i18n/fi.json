@@ -2008,6 +2008,10 @@
     "{text} text, {voice} voice": "{text} teksti, {voice} puhe",
     "{time} ago": "{time} sitten",
     "┃, ・, ✦, 「」 and the bars around category names.": "┃, ・, ✦, 「」 ja kategorioiden nimiä ympäröivät viivat.",
-    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 ja liput, missä kohtaa nimeä tahansa."
+    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 ja liput, missä kohtaa nimeä tahansa.",
+    "ID канала (пусто = текущий открытый чат)": "ID канала (пусто = текущий открытый чат)",
+    "ID пользователя": "ID пользователя",
+    "Текст (эмодзи Discord и обычные эмодзи)": "Текст (эмодзи Discord и обычные эмодзи)",
+    "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord.": "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord."
   }
 }

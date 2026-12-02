@@ -1990,6 +1990,10 @@
     "{text} text, {voice} voice": "{text} tekst, {voice} tale",
     "{time} ago": "for {time} siden",
     "┃, ・, ✦, 「」 and the bars around category names.": "┃, ・, ✦, 「」 og strekene rundt kategorinavn.",
-    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 og flagg, uansett hvor de står i navnet."
+    "🎫, 🛠️, 🎉 and flags, wherever they are in the name.": "🎫, 🛠️, 🎉 og flagg, uansett hvor de står i navnet.",
+    "ID канала (пусто = текущий открытый чат)": "ID канала (пусто = текущий открытый чат)",
+    "ID пользователя": "ID пользователя",
+    "Текст (эмодзи Discord и обычные эмодзи)": "Текст (эмодзи Discord и обычные эмодзи)",
+    "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord.": "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord."
   }
 }
