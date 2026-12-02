@@ -9,7 +9,7 @@
     // IDs past the end read as undefined, so a module added in a later bundle is simply left alone.
     const targetModules = new Uint8Array(32768);
     function selectModules(ids) { for (let i = 0; i < ids.length; i++) targetModules[ids[i]] = 1; }
-    selectModules([17, 19, 120, 1164, 2132, 11084, 15602, 15733]);
+    selectModules([17, 19, 120, 1164, 2132, 11084, 15602, 15733, 584, 5207, 8013]);
     if (features.picker) targetModules[414] = 1;
     if (features.voice) selectModules([1297, 8023, 8026]);
     if (features.anonFiles) selectModules([8026, 8056]);
@@ -89,7 +89,7 @@
     // Every feature starts off: nothing changes in Discord until you turn it on. Options inside a feature keep
     // their own defaults, so turning a feature on does what it says straight away.
     const settings = { debugLog: true, crashScreen: true, picker: false, voice: false, copyBios: false, favouriteAnything: false, freeNitro: false, emojis: true, stickers: true, hyperlinks: true,
-        noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
+        noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteStyle: "trash", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
         jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize:false, pastelAll:false, pastelContent:false, platformIndicators:false, piDmHeader:true, piUserList:true, piProfile:true, piHideMobile:true, reviewDB:false, reviewWarning:true, readAll:false, readAllMode:"guilds",
         quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true,
         badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, systemFont:false, systemFontSource:"phone",
@@ -101,13 +101,13 @@
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", customRPC:false, customRPCApp:"", customRPCName:"", customRPCDetails:"", customRPCState:"", customRPCType:"0", customRPCTime:true, customRPCLarge:"", customRPCSmall:"", customRPCLargeText:"", customRPCSmallText:"", customRPCChannel:"", serverInfo:false, serverInfoFriends:true, serverEdit:false,
         fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, fakeMessage:false, fakeMessageMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
-        hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
+        hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop", invisDetector:true };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
     function defaultSettings() {
         return DEFAULT_SETTINGS || (DEFAULT_SETTINGS = Object.freeze({
             debugLog: true, crashScreen: true, picker: false, voice: false, copyBios: false, favouriteAnything: false, freeNitro: false, emojis: true, stickers: true, hyperlinks: true,
-            noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
+            noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteStyle: "trash", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
             jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize: false, pastelAll: false, pastelContent: false, platformIndicators: false, piDmHeader: true, piUserList: true, piProfile: true, piHideMobile: true, reviewDB: false, reviewWarning: true, readAll: false, readAllMode: "guilds",
             quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true,
             badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, systemFont: false, systemFontSource: "phone",
@@ -119,7 +119,7 @@
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", customRPC:false, customRPCApp:"", customRPCName:"", customRPCDetails:"", customRPCState:"", customRPCType:"0", customRPCTime:true, customRPCLarge:"", customRPCSmall:"", customRPCLargeText:"", customRPCSmallText:"", customRPCChannel:"", serverInfo: false, serverInfoFriends: true, serverEdit: false,
             fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, fakeMessage: false, fakeMessageMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
-            hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
+            hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop", invisDetector: true
         }));
     }
     // Backup and restore (#68): when you last saved a backup, and whether a restore is being applied right now.
@@ -459,6 +459,7 @@
             (key === "systemFontSource" || key === "systemEmojiSource") && !FONT_SOURCES.includes(value) ||
             key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "language" && !isLanguage(value)) return undefined;
         if (key === "messageHighlightPingColor" || key === "noDeleteColor") return isHighlightColor(value) ? normalizeHighlightColor(value) : undefined;
+        if (key === "noDeleteStyle") return value === "ephemeral" || value === "trash" ? value : undefined;
         if (key === "messageHighlightBrightness" || key === "noDeleteBrightness") return brightness(value);
         if (key === "noDeleteLimit") return deleteLimit(value);
         if (key === "voiceOptionsVolumeLevel" || key === "voiceOptionsSoundVolume") return brightness(value);
@@ -594,6 +595,11 @@
             settings[key] = clean; dirty.add(key); save(); notify(key);
             if (clean === "wallpaper" && enabled("materialYou")) myReadSystem();
             customThemesApply(); return true;
+        }
+        if (key === "noDeleteStyle") {
+            if (value !== "ephemeral" && value !== "trash") return false;
+            if (settings.noDeleteStyle === value && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings.noDeleteStyle = value; dirty.add(key); save(); notify(key); later(deletedRedraw, 0); return true;
         }
         if (key === "noDeleteLimit") {
             const limit = deleteLimit(value);
@@ -8632,6 +8638,7 @@
         if (features.timeoutDuration && enabled("timeoutDuration")) message = timeoutTagMessage(message, row.message);
         if (features.voiceDownload && enabled("voiceDownload")) message = voiceDownloadMessage(message, row.message);
         if (features.staffTag && enabled("staffTag")) message = staffTagMessage(message, row.message);
+        if (settings.invisDetector) message = invisTagMessage(message, row.message);
         if (features.fakeMessage && enabled("fakeMessage") && settings.fakeMessageMark && message.ayucordFake) {
             message = copyWith(message, "content", (message.content || "") + "\n-# " + tr("Simulated locally"));
         }
@@ -8652,9 +8659,25 @@
         }
         const bucket = deleted.size && noDeleteOn && deletedByChannel.get(channelId);
         const isDeletedRow = !!(bucket && bucket.has(deletedKey(channelId,id)));
-        // "This message was deleted \u2022 Dismiss message" under it, in Discord's own ephemeral-message line.
-        if (isDeletedRow && !next.message.ephemeralIndication)
-            next = Object.assign({},next,{message:Object.assign({},next.message,{ephemeralIndication:noDeleteIndication(source,String(channelId),String(id))})});
+        if (isDeletedRow) {
+            if (settings.noDeleteStyle === "ephemeral") {
+                if (!next.message.ephemeralIndication)
+                    next = Object.assign({}, next, {message: Object.assign({}, next.message, {ephemeralIndication: noDeleteIndication(source, String(channelId), String(id))})});
+            } else {
+                const delHex = highlightColorHex(settings.noDeleteColor, "#f23f43");
+                const tagFg = highlightProcess(delHex), tagBg = highlightProcess(delHex + "33");
+                if (tagFg != null && tagBg != null) {
+                    next = Object.assign({}, next, {message: Object.assign({}, next.message, {
+                        tagText: "\ud83d\uddd1\ufe0f",
+                        tagAccessibilityLabel: tr("Deleted"),
+                        tagType: "deleted",
+                        tagVerified: false,
+                        tagTextColor: tagFg,
+                        tagBackgroundColor: tagBg
+                    })});
+                }
+            }
+        }
         const needHighlightCheck = highlightOn || features.messageHighlight;
         const isMentionRow = !isDeletedRow && needHighlightCheck && highlightMentioned(source, next.message);
         if (features.messageHighlight && (isDeletedRow || isMentionRow || next.backgroundHighlight))
@@ -9156,6 +9179,11 @@
             el(Group,{key:"options",title:tr("In chat")},
                 toggle("noDeleteEdits","Show edit history","What a message said before it was edited, faded and crossed out above it. Up to 10 versions each.",rowIcon(10023,"PencilIcon")),
                 toggle("noDeleteSave","Keep after restarting","Deleted and edited messages survive closing Discord. Saved only on this phone, for this account.",rowIcon(5143,"DownloadIcon"))),
+            el(RN.View, {key:"style", style:{gap:8}},
+                groupTitle("styleTitle", "Стиль удалённых"),
+                ayucordSegmented({key:"noDeleteStyle", value:settings.noDeleteStyle, disabled:!on,
+                    onChange:value => setSetting("noDeleteStyle", value),
+                    items:[{value:"trash", label:"Корзина 🗑️"}, {value:"ephemeral", label:"Как в Discord"}]})),
             el(RN.View,{key:"look",style:{gap:8}},
                 groupTitle("title","Look"),
                 el(RN.View,{style:card},
@@ -19569,6 +19597,87 @@
         return kind;
     }
     // Called for every chat row, so a message with nothing to tag comes back untouched, not copied.
+    // Worix Invisible Detector: records chat activity while the account appears offline/invisible.
+    // This is only a heuristic; it cannot prove that a user intentionally enabled Invisible status.
+    const INVIS_TTL_MS = 15 * 60 * 1000;
+    const invis = { seen: new Map(), subscribed: false, presence: null };
+
+    function invisIsOffline(userId) {
+        const store = invis.presence || (invis.presence = inspectedExport(5207, "default"));
+        if (!store || typeof store.getStatus !== "function") return false;
+        try {
+            const st = store.getStatus(String(userId));
+            return !st || st === "offline" || st === "invisible";
+        } catch (_) { return false; }
+    }
+
+    function invisMark(userId) {
+        if (!settings.invisDetector || !userId) return;
+        const id = String(userId);
+        const me = currentUser();
+        if (me && String(me.id) === id) return;
+        if (!invisIsOffline(id)) {
+            invis.seen.delete(id);
+            return;
+        }
+        if (invis.seen.size > 500) invis.seen.delete(invis.seen.keys().next().value);
+        invis.seen.set(id, Date.now());
+    }
+
+    function invisInit() {
+        if (invis.subscribed) return;
+        const d = inspectedExport(584, "default");
+        if (!d || typeof d.subscribe !== "function") return;
+        invis.subscribed = true;
+        d.subscribe("MESSAGE_CREATE", e => {
+            const m = e && e.message;
+            if (m && m.author && !m.author.bot && !m.webhook_id) invisMark(m.author.id);
+        });
+        d.subscribe("MESSAGE_UPDATE", e => {
+            const m = e && e.message;
+            if (m && m.author && !m.author.bot && !m.webhook_id) invisMark(m.author.id);
+        });
+        d.subscribe("TYPING_START", e => { if (e && e.userId) invisMark(e.userId); });
+        d.subscribe("MESSAGE_REACTION_ADD", e => { if (e && e.userId) invisMark(e.userId); });
+        d.subscribe("VOICE_STATE_UPDATES", e => {
+            if (e && Array.isArray(e.voiceStates)) {
+                e.voiceStates.forEach(vs => { if (vs && vs.userId && vs.channelId) invisMark(vs.userId); });
+            }
+        });
+        const onPresence = u => {
+            const id = u && (u.user && u.user.id || u.userId);
+            if (id && u.status && u.status !== "offline" && u.status !== "invisible") invis.seen.delete(String(id));
+        };
+        d.subscribe("PRESENCE_UPDATE", onPresence);
+        d.subscribe("PRESENCE_UPDATES", e => { if (e && Array.isArray(e.updates)) e.updates.forEach(onPresence); });
+        d.subscribe("LOGOUT", () => invis.seen.clear());
+    }
+
+    function invisTagMessage(message, source) {
+        invisInit();
+        if (!settings.invisDetector || !message || !message.authorId || source && source.webhookId) return message;
+        if (source && source.author && source.author.bot) return message;
+        const id = String(message.authorId);
+        const at = invis.seen.get(id);
+        if (!at) return message;
+        if (Date.now() - at > INVIS_TTL_MS || !invisIsOffline(id)) {
+            invis.seen.delete(id);
+            return message;
+        }
+        const text = highlightProcess("#c77dff"), tint = highlightProcess("#9b59b633");
+        if (text == null || tint == null) return message;
+        // Preserve existing native Discord tags such as Owner / Mod.
+        if (message.tagText != null) return message;
+        const copy = Object.assign({}, message);
+        copy.tagText = "\ud83d\udc7b \u041d\u0415\u0412\u0418\u0414\u0418\u041c\u041a\u0410";
+        copy.tagAccessibilityLabel = "Invisible user";
+        copy.tagType = "invis";
+        copy.tagVerified = false;
+        copy.tagTextColor = text;
+        copy.tagBackgroundColor = tint;
+        return copy;
+    }
+
     function staffTagMessage(message, source) {
         if (!message || !message.guildId || !message.authorId || message.tagText != null || source && source.webhookId) return message;
         const kind = staffTagKind(message.guildId, message.authorId);
@@ -21291,7 +21400,36 @@
     }
 
     const FAKE_MSG_SHEET = "AyucordFakeMessage";
+    const FAKE_PRESETS_FILE = "worix-fake-presets.json";
     const fakeMessages = new Map();
+    const fakePresets = { list: [], loaded: false };
+
+    function fakePresetsLoad() {
+        if (fakePresets.loaded || !files) return;
+        fakePresets.loaded = true;
+        try {
+            const c = typeof files.getConstants === "function" ? files.getConstants() : files;
+            const dir = c && c.DocumentsDirPath;
+            if (typeof dir !== "string") return;
+            const path = dir.replace(/\/$/, "") + "/" + FAKE_PRESETS_FILE;
+            Promise.resolve().then(() => files.fileExists(path))
+                .then(exists => exists ? files.readFile(path, "utf8") : null)
+                .then(text => {
+                    if (!text) return;
+                    const parsed = JSON.parse(text);
+                    if (Array.isArray(parsed)) {
+                        fakePresets.list = parsed.filter(x => x && typeof x === "object" && typeof x.id === "string").slice(0, 50);
+                        notify("fakeMessage");
+                    }
+                }).catch(() => {});
+        } catch (_) {}
+    }
+
+    function fakePresetsSave() {
+        if (!files) return;
+        Promise.resolve().then(() => files.writeFile("documents", FAKE_PRESETS_FILE,
+            JSON.stringify(fakePresets.list.slice(0, 50)), "utf8")).catch(() => {});
+    }
 
     function makeSnowflake(offsetMinutes) {
         const ms = BigInt(Date.now() - (Number(offsetMinutes) || 0) * 60000 - 1420070400000);
@@ -21299,34 +21437,41 @@
         return ((ms << BigInt(22)) | rand).toString();
     }
 
-    function injectFakeMessage(channelId, author, content, delaySec, agoMins) {
-        if (!dispatcher || !channelId || !content) return;
+    function resolveFakeAuthor(userId, fallbackAuthor) {
+        const id = String(userId || (fallbackAuthor && fallbackAuthor.id) || "").trim();
+        let u = fallbackAuthor || null;
+        try { if (id && userStore && typeof userStore.getUser === "function") u = userStore.getUser(id) || u; } catch (_) {}
+        return {
+            id: id || "100000000000000001",
+            username: String(u && u.username || "user"),
+            global_name: String(u && (u.globalName || u.global_name || u.username) || "User"),
+            avatar: u && u.avatar || null,
+            discriminator: String(u && u.discriminator || "0"),
+            bot: !!(u && u.bot)
+        };
+    }
+
+    function injectFakeMessage(channelId, author, content, delaySec, agoMins, attachment) {
+        const targetChannel = String(channelId || selectedChannelId() || "").trim();
+        if (!dispatcher || !targetChannel || (!String(content || "").trim() && !(attachment && attachment.uri))) return false;
+        const resolved = resolveFakeAuthor(author && author.id, author);
         const run = () => {
             const id = makeSnowflake(agoMins);
             const ts = new Date(Date.now() - (Number(agoMins) || 0) * 60000).toISOString();
+            const attachments = [];
+            if (attachment && attachment.uri) {
+                const isImg = /^image\//i.test(attachment.type || "") || /\.(png|jpe?g|webp|gif)$/i.test(attachment.name || attachment.uri);
+                attachments.push({
+                    id: makeSnowflake(0), filename: attachment.name || (isImg ? "image.png" : "file.bin"),
+                    size: Number(attachment.size) || 102400, url: attachment.uri, proxy_url: attachment.uri,
+                    content_type: attachment.type || (isImg ? "image/png" : "application/octet-stream"),
+                    width: isImg ? 800 : undefined, height: isImg ? 600 : undefined
+                });
+            }
             const raw = {
-                id,
-                channel_id: String(channelId),
-                content: String(content),
-                author: {
-                    id: String(author.id || "100000000000000001"),
-                    username: String(author.username || "user"),
-                    global_name: author.globalName || author.global_name || author.username || "User",
-                    avatar: author.avatar || null,
-                    discriminator: author.discriminator || "0",
-                    bot: !!author.bot
-                },
-                timestamp: ts,
-                edited_timestamp: null,
-                tts: false,
-                mention_everyone: false,
-                mentions: [],
-                mention_roles: [],
-                attachments: [],
-                embeds: [],
-                pinned: false,
-                type: 0,
-                flags: 0
+                id, channel_id: targetChannel, content: String(content || ""), author: resolved,
+                timestamp: ts, edited_timestamp: null, tts: false, mention_everyone: false,
+                mentions: [], mention_roles: [], attachments, embeds: [], pinned: false, type: 0, flags: 0
             };
             let record = null;
             try {
@@ -21336,20 +21481,18 @@
                 }
             } catch (_) {}
             if (record) {
-                fakeMessages.set(deletedKey(channelId, id), record);
+                fakeMessages.set(deletedKey(targetChannel, id), record);
                 invalidateDeleted();
             }
-            try {
-                dispatcher({ type: "MESSAGE_CREATE", channelId: String(channelId), message: raw, optimistic: false });
-            } catch (_) {}
+            // Local-only client dispatch; this does not send a message to Discord.
+            try { dispatcher({ type: "MESSAGE_CREATE", channelId: targetChannel, message: raw, optimistic: false }); } catch (_) {}
         };
         const wait = Math.max(0, Math.min(60, Number(delaySec) || 0));
         if (wait > 0) {
-            try { dispatcher({ type: "TYPING_START", channelId: String(channelId), userId: String(author.id) }); } catch (_) {}
+            try { dispatcher({ type: "TYPING_START", channelId: targetChannel, userId: resolved.id }); } catch (_) {}
             later(run, wait * 1000);
-        } else {
-            run();
-        }
+        } else run();
+        return true;
     }
 
     function fakeMessageSheet(orig, self, args) {
@@ -21360,60 +21503,162 @@
         const author = message.author;
         const label = tr("Fake message from {name}", { name: author.globalName || author.username || "user" });
         return sheetAddRow(tree, props, "ayucord-fake-msg", label, ayucordIcon(13745, "PencilSparkleIcon"),
-            () => fakeMessageOpen(channelId, author));
+            () => fakeMessageOpen({ channelId, userId: String(author.id || ""), author }));
     }
 
-    function fakeMessageOpen(channelId, author) {
+    function fakeMessageOpen(preset) {
         const ui = reviewUI();
         if (!enabled("fakeMessage") || typeof ui.showSheet !== "function") return;
-        try { ui.showSheet({ key: FAKE_MSG_SHEET, content: el(FakeMessageSheet, { channelId, author }), stackingBehavior: "stack" }); } catch (_) {}
+        try { ui.showSheet({ key: FAKE_MSG_SHEET, content: el(FakeMessageSheet, { preset: preset || {} }), stackingBehavior: "stack" }); } catch (_) {}
     }
 
     function FakeMessageSheet(props) {
         useSettings("fakeMessage");
-        const ui = reviewUI(), Button = inspectedExport(5479, "Button");
-        const [text, setText] = React.useState("");
-        const [delay, setDelay] = React.useState("0");
-        const [ago, setAgo] = React.useState("0");
-        const valid = String(text).trim().length > 0;
+        const ui = reviewUI(), Button = inspectedExport(5479, "Button"), p = props.preset || {};
+        const [userId, setUserId] = React.useState(String(p.userId || (p.author && p.author.id) || ""));
+        const [channelId, setChannelId] = React.useState(String(p.channelId || ""));
+        const [text, setText] = React.useState(String(p.text || ""));
+        const [delay, setDelay] = React.useState(String(p.delay || "0"));
+        const [ago, setAgo] = React.useState(String(p.ago || "0"));
+        const [file, setFile] = React.useState(p.attachment || null);
+        const [fileUrl, setFileUrl] = React.useState(p.attachment && /^https?:\/\//i.test(p.attachment.uri || "") ? p.attachment.uri : "");
+        const [fetchedUser, setFetchedUser] = React.useState(p.author || null);
+
+        React.useEffect(() => {
+            const cleanId = userId.trim();
+            if (!/^\d{17,20}$/.test(cleanId)) { setFetchedUser(null); return; }
+            let local = null;
+            try { local = userStore && userStore.getUser(cleanId); } catch (_) {}
+            if (local) { setFetchedUser(local); return; }
+            const getUser = inspectedExport(8579, "getUser");
+            if (typeof getUser === "function") {
+                Promise.resolve().then(() => getUser(cleanId)).then(u => {
+                    try { setFetchedUser(u || (userStore && userStore.getUser(cleanId)) || null); } catch (_) {}
+                }).catch(() => {});
+            }
+        }, [userId]);
+
+        const valid = /^\d{17,20}$/.test(userId.trim()) && (String(text).trim().length > 0 || !!file);
+        const attachUrl = () => {
+            const url = fileUrl.trim();
+            if (!/^https?:\/\//i.test(url)) { showProblem("Ссылка", "Укажи прямую ссылку, начинающуюся с http:// или https://."); return; }
+            setFile({ uri: url, name: "image-link", type: "image/*", size: 0 });
+        };
         const close = () => hideReviewSheet(ui, FAKE_MSG_SHEET);
-        const send = () => {
+        const pickFile = () => {
+            const pick = inspectedExport(11600, "pick"), keep = inspectedExport(11600, "keepLocalCopy");
+            if (typeof pick !== "function") { showProblem("Файлы", "Выбор файлов недоступен."); return; }
+            Promise.resolve().then(() => pick({ type: ["*/*"], allowMultiSelection: false, mode: "import" })).then(res => {
+                const item = Array.isArray(res) ? res[0] : res;
+                if (!item || !item.uri) return null;
+                if (typeof keep === "function") {
+                    return Promise.resolve(keep({ files: [{ uri: item.uri, fileName: item.name || "attachment.bin" }], destination: "cachesDirectory" })).then(copies => {
+                        const c = Array.isArray(copies) ? copies[0] : copies;
+                        return { uri: (c && c.localUri) || item.uri, name: item.name || "attachment.bin", type: item.type || "", size: item.size || 0 };
+                    });
+                }
+                return { uri: item.uri, name: item.name || "attachment.bin", type: item.type || "", size: item.size || 0 };
+            }).then(att => { if (att) setFile(att); }).catch(() => {});
+        };
+        const savePreset = () => {
+            if (!valid) return;
+            haptic("SELECTION");
+            const entry = {
+                id: p.id || ("fp_" + Date.now()), userId: userId.trim(), channelId: channelId.trim(),
+                text: String(text), delay: String(delay || "0"), ago: String(ago || "0"), attachment: file,
+                cachedName: fetchedUser ? (fetchedUser.globalName || fetchedUser.username || userId.trim()) : userId.trim()
+            };
+            const idx = fakePresets.list.findIndex(x => x.id === entry.id);
+            if (idx >= 0) fakePresets.list[idx] = entry; else fakePresets.list.unshift(entry);
+            fakePresets.list = fakePresets.list.slice(0, 50);
+            fakePresetsSave(); notify("fakeMessage");
+            reviewToast(ui, "Шаблон сохранён", ayucordIcon(7144, "CircleCheckIcon"));
+            close();
+        };
+        const sendNow = () => {
             if (!valid) return;
             haptic("IMPACT_LIGHT");
-            injectFakeMessage(props.channelId, props.author, text, delay, ago);
+            const ok = injectFakeMessage(channelId.trim(), fetchedUser || { id: userId.trim() }, text, delay, ago, file);
+            if (!ok) { showProblem("Фейк-сообщение", "Открой чат или укажи ID канала. Оно будет видно только на этом устройстве."); return; }
             close();
-            reviewToast(ui, delay > 0 ? tr("Typing started...") : tr("Fake message injected"), ayucordIcon(13745, "PencilSparkleIcon"));
+            reviewToast(ui, Number(delay) > 0 ? "Локальная симуляция начата..." : "Локальное фейк-сообщение добавлено", ayucordIcon(13745, "PencilSparkleIcon"));
         };
-        const inputStyle = { fontSize: 16, padding: 12, color: "#f2f3f5", backgroundColor: "#1e1f22", borderRadius: 8 };
-        const header = ui.Header ? el(ui.Header, { title: tr("Fake message"), trailing: ui.Close ? el(ui.Close, { onPress: close }) : undefined }) : null;
+
+        const inputStyle = { fontSize: 15, padding: 12, color: "#f2f3f5", backgroundColor: "#1e1f22", borderRadius: 10 };
+        const header = ui.Header ? el(ui.Header, { title: "Конструктор фейка", trailing: ui.Close ? el(ui.Close, { onPress: close }) : undefined }) : null;
+        const previewUser = fetchedUser ? el(RN.View, { key: "uinfo", style: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: 12, backgroundColor: "#2b2d31" } },
+            avatarBubble(fetchedUser, 36),
+            el(RN.View, { style: { flex: 1 } },
+                el(RN.Text, { style: { color: "#f2f3f5", fontWeight: "700", fontSize: 15 } }, fetchedUser.globalName || fetchedUser.username),
+                el(RN.Text, { style: { color: "#949ba4", fontSize: 12 } }, "@" + (fetchedUser.username || userId)))) : null;
         const body = [
-            groupTitle("who", tr("Sender: {name}", { name: props.author.globalName || props.author.username })),
-            el(RN.View, { key: "text" }, ui.TextInput ? el(ui.TextInput, { value: text, onChange: v => setText(String(v || "")), multiline: true, numberOfLines: 4, autoFocus: true, placeholder: tr("Message text...") }) :
-                el(RN.TextInput, { value: text, onChangeText: setText, multiline: true, placeholder: tr("Message text..."), placeholderTextColor: "#80848e", style: Object.assign({}, inputStyle, { minHeight: 100 }) })),
-            groupTitle("delayTitle", tr("Typing delay (seconds, 0 = instant)")),
-            el(RN.TextInput, { key: "delay", value: delay, onChangeText: v => setDelay(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 2, style: inputStyle }),
-            groupTitle("agoTitle", tr("Backdate (minutes ago, 0 = now)")),
-            el(RN.TextInput, { key: "ago", value: ago, onChangeText: v => setAgo(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 5, style: inputStyle }),
-            Button ? el(Button, { key: "send", text: tr("Inject message"), variant: "primary", size: "lg", grow: true, disabled: !valid, onPress: send }) : null
+            previewUser,
+            groupTitle("uidTitle", "ID пользователя"),
+            el(RN.TextInput, { key: "uid", value: userId, onChangeText: v => setUserId(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 20, placeholder: "ID пользователя", placeholderTextColor: "#80848e", style: inputStyle }),
+            groupTitle("cidTitle", "ID канала (пусто = текущий открытый чат)"),
+            el(RN.TextInput, { key: "cid", value: channelId, onChangeText: v => setChannelId(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 20, placeholder: "Оставить пустым для текущего чата", placeholderTextColor: "#80848e", style: inputStyle }),
+            groupTitle("txtTitle", "Текст (эмодзи Discord и обычные эмодзи)"),
+            el(RN.TextInput, { key: "txt", value: text, onChangeText: setText, multiline: true, placeholder: "Текст сообщения...", placeholderTextColor: "#80848e", style: Object.assign({}, inputStyle, { minHeight: 90 }) }),
+            el(RN.View, { key: "att", style: { gap: 8 } },
+                el(RN.View, { style: { flexDirection: "row", gap: 8, alignItems: "center" } },
+                    Button ? el(RN.View, { style: { flex: 1 } }, el(Button, { text: file ? ("Файл: " + file.name) : "Прикрепить файл", variant: "secondary", size: "md", grow: true, onPress: pickFile })) : null,
+                    file && Button ? el(Button, { text: "Убрать", variant: "destructive", size: "md", onPress: () => setFile(null) }) : null),
+                el(RN.TextInput, { value: fileUrl, onChangeText: setFileUrl, autoCapitalize: "none", autoCorrect: false, keyboardType: "url",
+                    placeholder: "Или прямая ссылка на изображение", placeholderTextColor: "#80848e", style: inputStyle }),
+                Button ? el(Button, { text: "Добавить ссылку", variant: "secondary", size: "md", grow: true, onPress: attachUrl }) : null),
+            el(RN.View, { key: "times", style: { flexDirection: "row", gap: 8 } },
+                el(RN.View, { style: { flex: 1, gap: 4 } },
+                    el(RN.Text, { style: { color: "#949ba4", fontSize: 12 } }, "Задержка (сек)"),
+                    el(RN.TextInput, { value: delay, onChangeText: v => setDelay(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 2, style: inputStyle })),
+                el(RN.View, { style: { flex: 1, gap: 4 } },
+                    el(RN.Text, { style: { color: "#949ba4", fontSize: 12 } }, "Назад (мин)"),
+                    el(RN.TextInput, { value: ago, onChangeText: v => setAgo(v.replace(/[^0-9]/g, "")), keyboardType: "number-pad", maxLength: 5, style: inputStyle }))),
+            Button ? el(Button, { key: "save", text: "Сохранить шаблон", variant: "secondary", size: "lg", grow: true, disabled: !valid, onPress: savePreset }) : null,
+            Button ? el(Button, { key: "send", text: "Добавить локально", variant: "primary", size: "lg", grow: true, disabled: !valid, onPress: sendNow }) : null
         ];
-        return serverEditScroll(ui, header, el(RN.View, { style: { paddingHorizontal: 12, paddingBottom: 24, gap: 12 } }, body.filter(Boolean)));
+        return serverEditScroll(ui, header, el(RN.View, { style: { paddingHorizontal: 12, paddingBottom: 24, gap: 10 } }, body.filter(Boolean)));
     }
 
     function FakeMessageSettings() {
         useSettings("fakeMessage");
+        React.useEffect(() => { fakePresetsLoad(); }, []);
         const ui = reviewUI();
         if (!React || !RN) return null;
-        const on = enabled("fakeMessage"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow, n = fakeMessages.size;
+        const on = enabled("fakeMessage"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow, Row = ui.TableRow, n = fakeMessages.size;
         const clearAll = () => {
             const events = Array.from(fakeMessages.values()).map(m => ({ channelId: m.channel_id, id: m.id }));
             fakeMessages.clear(); invalidateDeleted(); dispatchRemovals(events); notify("fakeMessage");
         };
+        const removePreset = id => {
+            fakePresets.list = fakePresets.list.filter(x => x.id !== id);
+            fakePresetsSave(); notify("fakeMessage");
+        };
+        const presetRows = Row ? fakePresets.list.map(item => {
+            let u = null;
+            try { u = userStore && userStore.getUser(item.userId); } catch (_) {}
+            const name = (u && (u.globalName || u.username)) || item.cachedName || item.userId;
+            const sub = (item.text || "").slice(0, 50) + (item.attachment ? " [Файл]" : "");
+            return el(Row, {
+                key: item.id, label: name, subLabel: sub || "(пусто)",
+                icon: u ? avatarBubble(u, 32) : rowIcon(13745, "PencilSparkleIcon"),
+                arrow: true, disabled: !on, onPress: () => fakeMessageOpen(item),
+                onLongPress: () => confirmAction("Удалить шаблон?", "Шаблон от " + name + " будет удалён.", "Удалить", () => removePreset(item.id))
+            });
+        }) : [];
         const groups = [
             on ? null : offCard("status", ayucordIcon(13745, "PencilSparkleIcon"), "fakeMessage"),
-            statusCard("info", "Hold any message in chat and tap \"Fake message from ...\" to inject a simulated message from that user.", { IconComponent: ayucordIcon(13745, "PencilSparkleIcon") }),
+            el(Group, { key: "presets", title: "Сохранённые шаблоны" },
+                Row ? el(Row, {
+                    key: "create", label: "+ Создать шаблон",
+                    subLabel: "ID пользователя, текст, эмодзи или файл.",
+                    icon: rowIcon(10621, "PlusLargeIcon"), arrow: true, disabled: !on,
+                    onPress: () => fakeMessageOpen({})
+                }) : null,
+                presetRows),
             el(Group, { key: "opts", title: tr("In chat") },
                 switchRow(Switch, "fakeMessageMark", "Show subtle mark", "Adds a small note under simulated messages.", rowIcon(5145, "CircleInformationIcon"))),
-            n ? el(Group, { key: "clear" }, actionRow(ui, "clear", "Clear simulated messages", pl(n, "Removes {n} simulated message.", "Removes {n} simulated messages."), clearAll, !on, true, rowIcon(5148, "TrashIcon"))) : null
+            n ? el(Group, { key: "clear" }, actionRow(ui, "clear", "Clear simulated messages", pl(n, "Removes {n} simulated message.", "Removes {n} simulated messages."), clearAll, !on, true, rowIcon(5148, "TrashIcon"))) : null,
+            footnote("note", "Удерживай шаблон, чтобы удалить. Сообщения создаются только локально и не отправляются в Discord.")
         ];
         return settingsBody(ui, groups);
     }
